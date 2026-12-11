@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nano Banana 3 × Avondale Food Stores — Capabilities &amp; Image Storytelling Showcase</title>
+  <meta name="description" content="Interactive visual showcase of Google DeepMind's Nano Banana 3 (Dec 8, 2026) capabilities — 3D normal/depth perception, surgical single-object HEX & French localization edits, seasonal multi-ref consistency, native RGBA cutouts, editable layered SVGs, and 8K macro detail — themed on Avondale Food Stores." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --av-red: #E90022;
+      --av-red-aa: #C4001D;
+      --av-green: #137A40;
+      --av-green-dark: #0E5E31;
+      --av-yellow: #FFCA49;
+      --av-cream: #FAF7F2;
+      --av-ink: #191816;
+      --av-muted: #524E49;
+      --av-line: #E2DBD0;
+      --av-dark: #141311;
+      --av-card-dark: #1E1C19;
+      --font-display: 'Oswald', sans-serif;
+      --font-body: 'PT Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--av-ink);
+      background: var(--av-cream);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; }
+
+    .wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); }
+
+    /* Top Sticky Editorial Header */
+    .top-bar {
+      position: sticky; top: 0; z-index: 60;
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--av-green);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    .top-bar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 10px 0; flex-wrap: wrap;
+    }
+    .brand-lock {
+      display: flex; align-items: center; gap: 14px; text-decoration: none;
+    }
+    .brand-lock img { width: 168px; height: auto; }
+    .nb3-divider { width: 1px; height: 28px; background: var(--av-line); }
+    .nb3-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #141311; color: #FFFFFF;
+      font: 700 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 7px 12px; border-radius: 999px;
+    }
+    .nb3-pill .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--av-yellow);
+      box-shadow: 0 0 0 3px rgba(255, 202, 73, 0.35);
+    }
+    .top-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-jump {
+      text-decoration: none; font: 700 13px/1 var(--font-display); letter-spacing: 0.04em;
+      text-transform: uppercase; color: #3A3733; padding: 7px 10px; border-radius: 6px;
+    }
+    .nav-jump:hover { background: #F1ECE3; color: var(--av-red-aa); }
+    .back-cta {
+      text-decoration: none; background: var(--av-red-aa); color: #FFFFFF;
+      font: 700 13px/1 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 9px 14px; border-radius: 7px; transition: background 0.15s ease;
+    }
+    .back-cta:hover { background: #A20018; }
+
+    /* Hero Banner */
+    .hero {
+      background: radial-gradient(circle at 75% 15%, #2D2620 0%, #171513 58%, #100F0E 100%);
+      color: #FFFFFF;
+      padding: clamp(32px, 4.5vw, 56px) 0 clamp(28px, 4vw, 48px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 202, 73, 0.14); border: 1px solid rgba(255, 202, 73, 0.45);
+      color: var(--av-yellow); font: 700 12px/1 var(--font-display);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(22px, 3.2vw, 40px); align-items: center;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(36px, 4.6vw, 60px);
+      line-height: 1.0; letter-spacing: 0.01em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--av-yellow); }
+    .hero-lead {
+      font-size: clamp(16px, 1.35vw, 18.5px); color: #E5DFD6; max-width: 58ch;
+      margin-bottom: 20px; line-height: 1.55;
+    }
+    .thesis-quote {
+      border-left: 4px solid var(--av-red);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 12px 16px; border-radius: 0 10px 10px 0;
+      font-size: 14.5px; color: #F2EDE5; max-width: 56ch;
+    }
+    .thesis-quote strong { color: var(--av-yellow); }
+
+    /* Spec Bar */
+    .spec-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .spec-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px; padding: 14px 14px 12px;
+    }
+    .spec-val {
+      font: 700 clamp(20px, 2vw, 26px)/1.05 var(--font-display);
+      color: var(--av-yellow); margin-bottom: 4px;
+    }
+    .spec-lbl { font-size: 12.5px; color: #D7D1C8; line-height: 1.35; }
+
+    /* Showcase Sections */
+    .exhibit {
+      padding: clamp(38px, 5vw, 64px) 0;
+      border-bottom: 1px solid var(--av-line);
+    }
+    .exhibit-dark {
+      background: var(--av-dark);
+      color: #FFFFFF;
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    .exhibit-white { background: #FFFFFF; }
+
+    .ex-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 20px; margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .ex-num {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 700 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 11px; border-radius: 5px; margin-bottom: 8px;
+      background: var(--av-red-aa); color: #FFFFFF;
+    }
+    .ex-num.green { background: var(--av-green); }
+    .ex-num.gold { background: var(--av-yellow); color: #181614; }
+    .ex-head h2 {
+      font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.08; text-transform: uppercase; letter-spacing: 0.01em;
+    }
+    .ex-cap-tag {
+      font: 700 12px/1.2 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--av-green); background: rgba(19, 122, 64, 0.1);
+      border: 1px solid rgba(19, 122, 64, 0.28); padding: 7px 12px; border-radius: 7px;
+    }
+    .exhibit-dark .ex-cap-tag {
+      color: var(--av-yellow); background: rgba(255, 202, 73, 0.12);
+      border-color: rgba(255, 202, 73, 0.35);
+    }
+
+    .ex-layout {
+      display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
+      gap: clamp(20px, 2.8vw, 34px); align-items: start;
+    }
+    .ex-layout.reverse { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); }
+    .ex-two-col {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 2.8vw, 32px); align-items: start;
+    }
+
+    /* Feature Caption Card */
+    .cap-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--av-line);
+      border-top: 4px solid var(--av-red-aa);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid; gap: 13px;
+      box-shadow: 0 12px 32px rgba(24, 20, 16, 0.06);
+    }
+    .exhibit-dark .cap-panel {
+      background: var(--av-card-dark);
+      border-color: rgba(255, 255, 255, 0.14);
+      border-top-color: var(--av-yellow);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+    }
+    .cap-kicker {
+      font: 700 11.5px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--av-red-aa);
+    }
+    .exhibit-dark .cap-kicker { color: var(--av-yellow); }
+    .cap-panel h3 {
+      font-family: var(--font-display); font-size: 22px; line-height: 1.15;
+    }
+    .cap-panel p { font-size: 15px; color: var(--av-muted); line-height: 1.55; }
+    .exhibit-dark .cap-panel p { color: #DDD6CC; }
+    .cap-list {
+      list-style: none; display: grid; gap: 8px;
+      border-top: 1px solid var(--av-line); padding-top: 12px;
+    }
+    .exhibit-dark .cap-list { border-top-color: rgba(255, 255, 255, 0.14); }
+    .cap-list li {
+      font-size: 14px; padding-left: 20px; position: relative; color: var(--av-ink);
+    }
+    .exhibit-dark .cap-list li { color: #EFEAE2; }
+    .cap-list li::before {
+      content: "✓"; position: absolute; left: 0; top: 0;
+      color: var(--av-green); font-weight: 700;
+    }
+    .exhibit-dark .cap-list li::before { color: var(--av-yellow); }
+    .avondale-why {
+      background: #FAF5EC; border-left: 3.5px solid var(--av-green);
+      padding: 11px 13px; border-radius: 0 8px 8px 0;
+      font-size: 13.5px; color: #2B2825;
+    }
+    .exhibit-dark .avondale-why {
+      background: rgba(19, 122, 64, 0.22); color: #F2EFE9;
+    }
+
+    /* Interactive Stage Containers */
+    .stage-shell {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #11100F;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34);
+    }
+    .stage-16x9 { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+    .stage-4x3 { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+    .stage-16x9 canvas, .stage-16x9 img, .stage-4x3 img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; padding: 11px 14px;
+      background: #181614; border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF; font: 700 12px/1 var(--font-display);
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 12px; border-radius: 6px; transition: all 0.14s ease;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .ctrl-btn.active {
+      background: var(--av-yellow); border-color: var(--av-yellow); color: #161412;
+    }
+    .ctrl-note { font-size: 12.5px; color: #D3CCC2; font-weight: 700; }
+
+    /* Draggable Before/After Wipe Slider */
+    .compare-box {
+      position: relative; width: 100%; overflow: hidden;
+      user-select: none; touch-action: pan-y; cursor: ew-resize;
+      background: #141311;
+    }
+    .compare-box img { pointer-events: none; }
+    .compare-after {
+      position: absolute; inset: 0;
+      clip-path: inset(0 0 0 50%);
+    }
+    .compare-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 3px; background: var(--av-yellow);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.55);
+      pointer-events: none; z-index: 4;
+    }
+    .compare-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--av-yellow); color: #171513; border: 2.5px solid #171513;
+      display: flex; align-items: center; justify-content: center;
+      font: 700 17px/1 var(--font-body); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      pointer-events: none; z-index: 5;
+    }
+    .compare-badge {
+      position: absolute; top: 12px; z-index: 6; pointer-events: none;
+      padding: 5px 10px; border-radius: 6px;
+      font: 700 11px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .compare-badge.left {
+      left: 12px; background: rgba(16, 15, 14, 0.84); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .compare-badge.right {
+      right: 12px; background: rgba(19, 122, 64, 0.92); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .compare-badge.right.purple {
+      background: rgba(52, 41, 114, 0.92); color: #FFF2B8;
+      border-color: rgba(255, 202, 73, 0.65);
+    }
+    .compare-range {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: ew-resize; z-index: 7; margin: 0;
+    }
+
+    /* Native RGBA Transparent Cutout & Layer Exploder */
+    .alpha-stage {
+      position: relative; min-height: 430px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 28px; transition: background 0.25s ease;
+      overflow: hidden; perspective: 1100px;
+    }
+    .alpha-stage.bg-grid {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(45deg, #E5E2DC 25%, transparent 25%),
+        linear-gradient(-45deg, #E5E2DC 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E5E2DC 75%),
+        linear-gradient(-45deg, transparent 75%, #E5E2DC 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    .alpha-stage.bg-red { background: radial-gradient(circle at 50% 42%, #F01634 0%, #B3001A 100%); }
+    .alpha-stage.bg-green { background: radial-gradient(circle at 50% 42%, #19944F 0%, #0D572D 100%); }
+    .alpha-stage.bg-dark { background: radial-gradient(circle at 50% 42%, #2B2825 0%, #11100F 100%); }
+    .alpha-stage.bg-cream { background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F1E8D9 100%); }
+
+    .layer-stack {
+      position: relative; width: min(370px, 86%); aspect-ratio: 1 / 1;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .layer-stack.exploded {
+      transform: rotateX(48deg) rotateZ(-28deg) scale(0.84) translateY(16px);
+    }
+    .layer-plane {
+      position: absolute; inset: 0; border-radius: 14px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, box-shadow 0.4s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .layer-bg-plate {
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px dashed rgba(25, 24, 22, 0.25);
+      opacity: 0;
+    }
+    .layer-stack.exploded .layer-bg-plate {
+      opacity: 1; transform: translateZ(-55px);
+      background: rgba(250, 247, 242, 0.88);
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.25);
+    }
+    .layer-shadow-plane {
+      opacity: 0;
+    }
+    .layer-stack.exploded .layer-shadow-plane {
+      opacity: 1; transform: translateZ(-18px);
+      border: 1.5px dashed rgba(19, 122, 64, 0.55);
+      background: radial-gradient(ellipse at 50% 78%, rgba(0, 0, 0, 0.32) 0%, transparent 52%);
+    }
+    .layer-hero-png {
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.26));
+    }
+    .layer-stack.exploded .layer-hero-png {
+      transform: translateZ(34px);
+      border: 1.5px solid rgba(255, 202, 73, 0.85);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .layer-badge-plane {
+      pointer-events: none; align-items: flex-start; justify-content: flex-end; padding: 14px;
+    }
+    .layer-stack.exploded .layer-badge-plane {
+      transform: translateZ(78px);
+      border: 1.5px solid rgba(233, 0, 34, 0.75);
+    }
+    .layer-tag-pill {
+      position: absolute; bottom: 8px; left: 10px;
+      background: #141311; color: var(--av-yellow);
+      font: 700 10px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 7px; border-radius: 4px; opacity: 0; transition: opacity 0.35s ease;
+    }
+    .layer-stack.exploded .layer-tag-pill { opacity: 1; }
+    .promo-sticker {
+      background: var(--av-red-aa); color: #FFFFFF;
+      border: 2.5px solid #FFFFFF; border-radius: 999px;
+      padding: 8px 13px; text-align: center;
+      font: 700 13px/1.1 var(--font-display); letter-spacing: 0.04em;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .swatch-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.8); display: inline-block;
+    }
+
+    /* Live Editable Layered SVG Studio */
+    .svg-studio-box {
+      background: #FFFFFF; border: 1px solid var(--av-line);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(24, 20, 16, 0.08);
+    }
+    .svg-canvas-wrap {
+      padding: 18px; background: #EFE9DF;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .svg-controls {
+      padding: 14px 16px; background: #181614; color: #FFFFFF;
+      display: grid; gap: 10px;
+    }
+    .svg-input-row {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .svg-input {
+      flex: 1; min-width: 110px; padding: 7px 10px; border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.28); background: #262320; color: #FFFFFF;
+      font: 700 14px/1.2 var(--font-body);
+    }
+    .hex-chip {
+      width: 28px; height: 28px; border-radius: 6px; border: 2px solid rgba(255, 255, 255, 0.45);
+    }
+    .hex-chip.active { border-color: var(--av-yellow); transform: scale(1.1); }
+
+    /* 8K Macro Magnifier Loupe */
+    .loupe-wrap {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      overflow: hidden; cursor: crosshair; background: #161412;
+    }
+    .loupe-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .loupe-lens {
+      position: absolute; width: 148px; height: 148px; border-radius: 50%;
+      border: 3px solid var(--av-yellow);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 16px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      background-image: url('assets/nb3-showcase/peach-macro-8k.jpg');
+      background-repeat: no-repeat;
+      left: 52%; top: 44%; transform: translate(-50%, -50%);
+    }
+    .loupe-pill {
+      position: absolute; bottom: 12px; left: 12px;
+      background: rgba(16, 15, 14, 0.85); color: var(--av-yellow);
+      font: 700 11px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 10px; border-radius: 6px; pointer-events: none;
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      background: linear-gradient(135deg, #161412 0%, #241D18 100%);
+      color: #FFFFFF; padding: 48px 0; text-align: center;
+    }
+    .footer-cta h2 {
+      font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 42px);
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .footer-cta p {
+      color: #DDD6CC; max-width: 62ch; margin: 0 auto 22px; font-size: 16px;
+    }
+    .footer-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta-primary {
+      text-decoration: none; background: var(--av-red); color: #FFFFFF;
+      font: 700 15px/1 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 13px 22px; border-radius: 8px;
+    }
+    .cta-secondary {
+      text-decoration: none; background: rgba(255, 255, 255, 0.1); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font: 700 15px/1 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 13px 22px; border-radius: 8px;
+    }
+    .trust-strip {
+      margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12.5px; color: #B9B2A8;
+    }
+
+    /* Split HUD for Exhibit 1 WebGL2 */
+    .nb3-split-hud {
+      display: none; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+    }
+    .nb3-split-hud.is-visible { display: block; }
+    .split-pill {
+      position: absolute; top: 12px; padding: 5px 10px; border-radius: 6px;
+      font: 700 11px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .split-pill.l { left: 12px; background: rgba(16, 15, 14, 0.85); color: #FFFFFF; }
+    .split-pill.r { right: 12px; background: rgba(45, 36, 98, 0.92); color: #FFF2B8; border: 1px solid rgba(255, 202, 73, 0.65); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .ex-layout, .ex-layout.reverse, .ex-two-col { grid-template-columns: minmax(0, 1fr); }
+      .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .nav-jump, .nb3-divider, .nb3-pill { display: none; }
+      .top-bar-inner { flex-wrap: nowrap; padding: 8px 0; gap: 10px; }
+      .brand-lock img { width: 136px; }
+      .back-cta { font-size: 11.5px; padding: 8px 11px; white-space: nowrap; }
+      .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Editorial Header (Official unmodified logo on pure white) -->
+  <header class="top-bar">
+    <div class="wrap top-bar-inner">
+      <a href="#top" class="brand-lock" aria-label="Avondale Food Stores × Nano Banana 3">
+        <img src="assets/refs/logo.png" alt="Avondale Food Stores — Convenience with Low Prices" width="168" height="40" />
+        <span class="nb3-divider" aria-hidden="true"></span>
+        <span class="nb3-pill"><span class="dot"></span> Nano Banana 3 Showcase</span>
+      </a>
+      <nav class="top-nav" aria-label="Showcase chapters">
+        <a class="nav-jump" href="#ex-3d">3D Normals</a>
+        <a class="nav-jump" href="#ex-edit">HEX &amp; Bilingual</a>
+        <a class="nav-jump" href="#ex-season">Seasons</a>
+        <a class="nav-jump" href="#ex-rgba">RGBA Layers</a>
+        <a class="nav-jump" href="#ex-style">1965 Style</a>
+        <a class="nav-jump" href="#ex-svg">Live SVG &amp; 8K</a>
+        <a class="back-cta" href="https://avondale-2027-showcase.vercel.app" target="_blank" rel="noopener">Avondale 2027 Site ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-kicker">Google DeepMind · Released Dec 8, 2026 · Avondale Edition</span>
+        <h1>Editing Beats Generation.<br />Meet <span>Nano Banana 3</span>.</h1>
+        <p class="hero-lead">
+          Nano Banana 3 isn’t just an AI image generator — it is a precision production design engine.
+          Explore six live, interactive visual stories showing how one 74-store Niagara family brand can relight real storefronts in 3D, edit one color or language without touching a single background pixel, extract transparent cutouts, and output live editable SVGs.
+        </p>
+        <div class="thesis-quote">
+          <strong>Why the industry is talking about it:</strong> Instead of re-rolling an entire picture when you need French copy, winter lighting, or an exact brand HEX code, Nano Banana 3 understands every object, layer, font, and 3D surface inside the image.
+        </div>
+      </div>
+
+      <div class="spec-grid" aria-label="Nano Banana 3 verified specifications">
+        <div class="spec-card">
+          <div class="spec-val">$0.034</div>
+          <div class="spec-lbl">Per 1K image on API (~20.6s median at native 2K — over 2× faster than GPT Image 2.6)</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-val">1:1 3D Maps</div>
+          <div class="spec-lbl">Promptable camera-space surface normals, metric depth &amp; instance masks</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-val">14 Refs</div>
+          <div class="spec-lbl">Lock real store signs, logos &amp; products across 5+ multi-turn edits unchanged</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-val">3–6 Layers</div>
+          <div class="spec-lbl">Decompose flat photos into transparent RGBA PNGs + inpainted clean plates</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-val">Live SVG</div>
+          <div class="spec-lbl">Layered vector exports with real editable &lt;text&gt; — localize copy with zero extra calls</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-val">Up to 8K</div>
+          <div class="spec-lbl">Native 1K/2K + upscaling to 8K (10880×6120) with SynthID &amp; C2PA credentials</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBIT 01: Promptable 3D Dense Perception & Live WebGL2 Relighting -->
+  <section class="exhibit exhibit-dark" id="ex-3d">
+    <div class="wrap">
+      <div class="ex-head">
+        <div>
+          <span class="ex-num gold">Exhibit 01 · Promptable 3D Dense Perception</span>
+          <h2>One Real Storefront Photo. Relit Live in 3D.</h2>
+        </div>
+        <span class="ex-cap-tag">Capability: 1:1 Surface Normals + Metric Depth Maps</span>
+      </div>
+
+      <div class="ex-layout">
+        <div class="stage-shell">
+          <div class="stage-16x9">
+            <canvas id="nb3-webgl-demo" aria-label="Interactive WebGL2 3D-relit real Avondale storefront"></canvas>
+            <div class="nb3-split-hud" id="demo-split-hud">
+              <span class="split-pill l">REAL PHOTO + 3D RELIGHT</span>
+              <span class="split-pill r">NANO BANANA 3 · 1:1 SURFACE NORMALS</span>
+            </div>
+          </div>
+          <div class="stage-toolbar">
+            <div class="btn-row" role="group" aria-label="Time of day 3D lighting">
+              <button type="button" class="ctrl-btn" data-demo-light="morning">7am Dawn</button>
+              <button type="button" class="ctrl-btn" data-demo-light="midday">Noon</button>
+              <button type="button" class="ctrl-btn active" data-demo-light="golden">6pm Golden</button>
+              <button type="button" class="ctrl-btn" data-demo-light="evening">9pm Twilight</button>
+            </div>
+            <div class="btn-row" role="group" aria-label="Perception map overlay">
+              <button type="button" class="ctrl-btn active" data-demo-split="0">Real Photo</button>
+              <button type="button" class="ctrl-btn" data-demo-split="0.50">50/50 3D Split</button>
+              <button type="button" class="ctrl-btn" data-demo-split="0.99">Full Normal Map</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cap-panel">
+          <span class="cap-kicker">What Makes Nano Banana 3 So Great Here</span>
+          <h3>Reads Any Flat Photo in 3D — No Mesh, No Reshoot</h3>
+          <p>
+            Google trained Nano Banana 3 to output what it <em>perceives</em>, not just pictures. Ask in plain English for a <strong>surface normal map</strong> or <strong>metric depth map</strong>, and NB3 hands back a pixel-for-pixel aligned 3D geometry map of clapboard siding, fluted lampposts, and recessed sign frames.
+          </p>
+          <ul class="cap-list">
+            <li>Move your mouse across the storefront above to cast live 3D specular light across every plank.</li>
+            <li>Click <strong>9pm Twilight</strong> to see dual 3D point lights ignite inside the streetlamp and Avondale shop window.</li>
+            <li>Toggle <strong>50/50 3D Split</strong> to inspect the raw RGB surface normals powering the shader.</li>
+          </ul>
+          <div class="avondale-why">
+            <strong>Avondale Impact:</strong> Brings real neighbourhood stores to life dynamically by Ontario time of day while obeying Brand Charter Rule #1 — never altering a single pixel of the real store sign.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBIT 02: Targeted Single-Element Editing, Exact HEX & Bilingual Localization -->
+  <section class="exhibit" id="ex-edit">
+    <div class="wrap">
+      <div class="ex-head">
+        <div>
+          <span class="ex-num">Exhibit 02 · Surgical Object Edit + HEX + Bilingual Text</span>
+          <h2>Swap Color &amp; Language. Freeze Every Coffee Bean.</h2>
+        </div>
+        <span class="ex-cap-tag">Capability: Targeted Object Edit + Exact HEX #137A40 + Font Control</span>
+      </div>
+
+      <div class="ex-layout reverse">
+        <aside class="cap-panel">
+          <span class="cap-kicker">What Makes Nano Banana 3 So Great Here</span>
+          <h3>Edit One Element Without Regenerating the Scene</h3>
+          <p>
+            Drag the yellow slider across the Diner Express cup. Notice the butter tart crust, every scattered coffee bean, every wax-paper crinkle, and every wisp of steam stay <strong>100% locked</strong>.
+          </p>
+          <ul class="cap-list">
+            <li><strong>Exact HEX Control:</strong> Recolored ONLY the cup sleeve from Avondale Red <code>#E90022</code> to Avondale Green <code>#137A40</code>.</li>
+            <li><strong>Logo Protection:</strong> Preserved the hand-drawn red script Avondale logo untouched on white.</li>
+            <li><strong>In-Scene Localization:</strong> Translated <code>DINER EXPRESS · $1.25</code> to crisp French <code>CAFÉ EXPRESS · 1,25 $</code> in matching perspective.</li>
+          </ul>
+          <div class="avondale-why">
+            <strong>Avondale Impact:</strong> Instant bilingual English/French campaign creative for Hamilton, Welland, and Port Colborne stores — plus effortless monthly price updates without reshoots.
+          </div>
+        </aside>
+
+        <div class="stage-shell">
+          <div class="compare-box stage-4x3" data-compare>
+            <img src="assets/nb3-showcase/diner-coffee-en.jpg" alt="Avondale Diner Express coffee cup in Avondale Red #E90022 reading DINER EXPRESS $1.25" />
+            <div class="compare-after">
+              <img src="assets/nb3-showcase/diner-coffee-fr.jpg" alt="Targeted NB3 edit changing only sleeve color to Avondale Green #137A40 and text to French CAFÉ EXPRESS 1,25 $" />
+            </div>
+            <span class="compare-badge left">ORIGINAL · #E90022 RED · ENGLISH</span>
+            <span class="compare-badge right">NB3 SINGLE-OBJECT EDIT · #137A40 GREEN · FRANÇAIS</span>
+            <div class="compare-divider"></div>
+            <div class="compare-knob">⇄</div>
+            <input type="range" class="compare-range" min="4" max="96" value="38" aria-label="Slide to compare English red sleeve with NB3 French green single-element edit" />
+          </div>
+          <div class="stage-toolbar">
+            <span class="ctrl-note">Drag slider or snap view — watch the butter tart &amp; steam stay 100% unchanged</span>
+            <div class="btn-row">
+              <button type="button" class="ctrl-btn" data-snap-target="0" data-snap-val="92">Show EN Red</button>
+              <button type="button" class="ctrl-btn active" data-snap-target="0" data-snap-val="38">Split Cup</button>
+              <button type="button" class="ctrl-btn" data-snap-target="0" data-snap-val="8">Show FR Green</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBIT 03: Multi-Reference Scene & Brand Consistency Across Seasons -->
+  <section class="exhibit exhibit-white" id="ex-season">
+    <div class="wrap">
+      <div class="ex-head">
+        <div>
+          <span class="ex-num green">Exhibit 03 · Multi-Reference Scene Consistency</span>
+          <h2>One Real Store. Four Niagara Seasons.</h2>
+        </div>
+        <span class="ex-cap-tag">Capability: Up to 14 Reference Images + Environmental Relighting</span>
+      </div>
+
+      <div class="ex-layout">
+        <div class="stage-shell">
+          <div class="compare-box stage-16x9" data-compare>
+            <img src="assets/s1/albedo.jpg" alt="Real summer photograph of Avondale Food Stores clapboard storefront" />
+            <div class="compare-after">
+              <img src="assets/nb3-showcase/winter-storefront.jpg" alt="Nano Banana 3 December Niagara snowfall twilight transformation of the exact same Avondale storefront" />
+            </div>
+            <span class="compare-badge left">REAL SUMMER PHOTOGRAPH</span>
+            <span class="compare-badge right purple">NB3 DECEMBER SNOWSTORM TWILIGHT</span>
+            <div class="compare-divider"></div>
+            <div class="compare-knob">⇄</div>
+            <input type="range" class="compare-range" min="4" max="96" value="50" aria-label="Slide to compare real summer storefront with NB3 winter snowstorm transformation" />
+          </div>
+          <div class="stage-toolbar">
+            <span class="ctrl-note">Every sign — Avondale, Lotto 6/49, M&amp;M Express, LCBO, Beer Store — stays pixel-locked</span>
+            <div class="btn-row">
+              <button type="button" class="ctrl-btn" data-snap-target="1" data-snap-val="92">Summer Photo</button>
+              <button type="button" class="ctrl-btn active" data-snap-target="1" data-snap-val="50">50/50 Split</button>
+              <button type="button" class="ctrl-btn" data-snap-target="1" data-snap-val="8">Winter Storm</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cap-panel">
+          <span class="cap-kicker">What Makes Nano Banana 3 So Great Here</span>
+          <h3>Identity-Locked Seasonal &amp; Weather Transformations</h3>
+          <p>
+            Older AI models scrambled storefront signs whenever you changed weather or time of day. Nano Banana 3 locks architectural geometry and brand signage pixel-for-pixel while physically reconstructing snow accumulation, interior store light spill, and twilight reflections.
+          </p>
+          <ul class="cap-list">
+            <li>Preserves exact <strong>Avondale FOOD STORES</strong>, <strong>M&amp;M Express</strong>, <strong>LCBO</strong>, and <strong>Canada Post</strong> signs.</li>
+            <li>Replaces daytime glass reflections with warm interior shelves &amp; glowing neon <strong>OPEN</strong> sign.</li>
+            <li>Maintains real-world physics — fluffy snow collects naturally on eaves, sills, and the ICE cooler.</li>
+          </ul>
+          <div class="avondale-why">
+            <strong>Avondale Impact:</strong> Instant visual banners for the playbook’s <em>"2-Minute Holiday &amp; Storm Hours Sync"</em> across the website, Facebook, and Instagram.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBIT 04: Native RGBA Transparent Cutouts & 3–6 Layer Decomposition -->
+  <section class="exhibit" id="ex-rgba">
+    <div class="wrap">
+      <div class="ex-head">
+        <div>
+          <span class="ex-num">Exhibit 04 · Native RGBA Transparency &amp; Layer Splitting</span>
+          <h2>Real Alpha Cutouts &amp; Reusable Layers in One Call.</h2>
+        </div>
+        <span class="ex-cap-tag">Capability: Native Transparent PNG + 3–6 Layer Decomposition</span>
+      </div>
+
+      <div class="ex-layout reverse">
+        <aside class="cap-panel">
+          <span class="cap-kicker">What Makes Nano Banana 3 So Great Here</span>
+          <h3>No Background-Removal Hacks. Drop Straight Into Any Layout.</h3>
+          <p>
+            Nano Banana 3 generates native RGBA alpha transparency directly from the model — preserving delicate glass edges, condensation droplets, and shadows — and can decompose any flat scene into <strong>3–6 aligned PNG layers</strong> with an inpainted clean background behind them.
+          </p>
+          <ul class="cap-list">
+            <li>Click any <strong>Brand Surface Swatch</strong> to test the Avondale 1931 milk bottle &amp; Dairy Bar waffle bowl over real brand colors.</li>
+            <li>Click <strong>Explode 3D Layers</strong> to visualize how NB3 separates background, contact shadow, product PNG, and promo badge.</li>
+          </ul>
+          <div class="avondale-why">
+            <strong>Avondale Impact:</strong> One product generation feeds the monthly specials flyer, mobile store finder cards, cold-vault shelf talkers, and social stories — zero Photoshop masking bottlenecks.
+          </div>
+        </aside>
+
+        <div class="stage-shell">
+          <div class="alpha-stage bg-grid" id="alpha-stage">
+            <div class="layer-stack" id="layer-stack">
+              <div class="layer-plane layer-bg-plate">
+                <span class="layer-tag-pill">Layer 1 · Inpainted Clean Plate</span>
+              </div>
+              <div class="layer-plane layer-shadow-plane">
+                <span class="layer-tag-pill">Layer 2 · Soft Alpha Shadow</span>
+              </div>
+              <div class="layer-plane layer-hero-png">
+                <img src="assets/nb3-showcase/dairy-cutout.png" alt="Transparent RGBA cutout of Avondale 1931 glass farm milk bottle and Niagara peach waffle bowl" />
+                <span class="layer-tag-pill">Layer 3 · Native RGBA Product PNG</span>
+              </div>
+              <div class="layer-plane layer-badge-plane">
+                <div class="promo-sticker">AVONDALE 1931<br />NATIVE RGBA</div>
+                <span class="layer-tag-pill">Layer 4 · Editable Graphic Layer</span>
+              </div>
+            </div>
+          </div>
+          <div class="stage-toolbar">
+            <div class="btn-row" role="group" aria-label="Test cutout on brand backgrounds">
+              <button type="button" class="ctrl-btn active" data-alpha-bg="bg-grid">Alpha Grid</button>
+              <button type="button" class="ctrl-btn" data-alpha-bg="bg-red">#E90022 Red</button>
+              <button type="button" class="ctrl-btn" data-alpha-bg="bg-green">#137A40 Green</button>
+              <button type="button" class="ctrl-btn" data-alpha-bg="bg-dark">Dark Vault</button>
+              <button type="button" class="ctrl-btn" data-alpha-bg="bg-cream">Cream</button>
+            </div>
+            <button type="button" class="ctrl-btn" id="btn-explode-layers">Explode 3D Layers</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBIT 05: Real-Photo-to-Editorial Heritage Style Transfer -->
+  <section class="exhibit exhibit-dark" id="ex-style">
+    <div class="wrap">
+      <div class="ex-head">
+        <div>
+          <span class="ex-num gold">Exhibit 05 · Grounded Style Transfer &amp; Brand Storytelling</span>
+          <h2>"Avondale Since 1931. Stores Since 1965."</h2>
+        </div>
+        <span class="ex-cap-tag">Capability: Real-Photo Architecture → Editorial Storybook Art</span>
+      </div>
+
+      <div class="ex-layout">
+        <div class="stage-shell">
+          <div class="compare-box stage-16x9" data-compare>
+            <img src="assets/s1/albedo.jpg" alt="Real modern photograph of Avondale Food Stores" />
+            <div class="compare-after">
+              <img src="assets/nb3-showcase/heritage-1965-art.jpg" alt="Nano Banana 3 1965 Ligne Claire ink and watercolor editorial illustration of the exact same Avondale store with a 1965 Bel Air and smiling couple" />
+            </div>
+            <span class="compare-badge left">REAL 2026 STOREFRONT PHOTO</span>
+            <span class="compare-badge right purple">NB3 1965 LIGNE CLAIRE HERITAGE ART</span>
+            <div class="compare-divider"></div>
+            <div class="compare-knob">⇄</div>
+            <input type="range" class="compare-range" min="4" max="96" value="32" aria-label="Slide to compare real storefront photo with NB3 1965 heritage illustration" />
+          </div>
+          <div class="stage-toolbar">
+            <span class="ctrl-note">Same real building &amp; signs — transformed into warm 1965 pen-and-watercolor heritage art</span>
+            <div class="btn-row">
+              <button type="button" class="ctrl-btn" data-snap-target="2" data-snap-val="92">Real Photo</button>
+              <button type="button" class="ctrl-btn active" data-snap-target="2" data-snap-val="32">Split Story</button>
+              <button type="button" class="ctrl-btn" data-snap-target="2" data-snap-val="4">Full 1965 Art</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cap-panel">
+          <span class="cap-kicker">What Makes Nano Banana 3 So Great Here</span>
+          <h3>Nostalgic Brand Campaigns Anchored in Real Places</h3>
+          <p>
+            Generic AI nostalgia invents fake buildings that locals immediately reject. Because Nano Banana 3 preserves spatial geometry while changing artistic medium, it turns your <strong>actual Niagara clapboard storefront</strong> into a Saturday Evening Post / <em>Ligne Claire</em> ink-and-watercolor print complete with a 1965 Bel Air and smiling local regulars.
+          </p>
+          <ul class="cap-list">
+            <li>Matches real clapboard planks, shutters, red Canada Post box, and vintage lamppost 1:1.</li>
+            <li>Preserves exact readable typography across all storefront signage.</li>
+            <li>Ready for in-store heritage posters, anniversary tote bags, and Treatment 4 hero storytelling.</li>
+          </ul>
+          <div class="avondale-why">
+            <strong>Avondale Impact:</strong> Celebrates 95 years of Stewart family roots in Niagara without risking the "Cracker Barrel trap" — honoring what locals already love.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHIBIT 06: Layered Editable SVG + Up to 8K Macro Upscaling -->
+  <section class="exhibit exhibit-white" id="ex-svg">
+    <div class="wrap">
+      <div class="ex-head">
+        <div>
+          <span class="ex-num green">Exhibit 06 · Live Layered SVG + Up to 8K Print Upscaling</span>
+          <h2>Edit Prices Live in SVG. Inspect 8K Print Texture.</h2>
+        </div>
+        <span class="ex-cap-tag">Capability: SVG Layering API + 8K (10880×6120) Upscaler</span>
+      </div>
+
+      <div class="ex-two-col">
+        <!-- Left: Live Interactive Layered SVG Flyer -->
+        <div class="svg-studio-box">
+          <div class="svg-canvas-wrap">
+            <svg id="live-svg-flyer" viewBox="0 0 540 360" width="100%" style="max-width:520px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.16)">
+              <defs>
+                <linearGradient id="svg-shine" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <!-- Layer 1: Editable Brand Background Plate -->
+              <g id="svg-layer-bg">
+                <rect id="svg-bg-rect" x="0" y="0" width="540" height="360" fill="#C4001D" />
+                <polygon points="0,0 540,0 540,120 0,210" fill="url(#svg-shine)" />
+                <rect x="18" y="18" width="504" height="324" rx="12" fill="none" stroke="#FFCA49" stroke-width="2.5" opacity="0.65" />
+              </g>
+              <!-- Layer 2: Embedded Transparent Product Cutout PNG -->
+              <g id="svg-layer-img">
+                <circle cx="420" cy="196" r="94" fill="#FAF7F2" opacity="0.96" />
+                <image href="assets/nb3-showcase/dairy-cutout.png" x="328" y="102" width="184" height="184" />
+              </g>
+              <!-- Layer 3: Live Editable Vector Typography (<text> nodes — zero model call to edit!) -->
+              <g id="svg-layer-text">
+                <rect x="36" y="42" width="224" height="28" rx="5" fill="#FFCA49" />
+                <text id="svg-kicker" x="148" y="61" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="13" fill="#181614" letter-spacing="0.6">DECEMBER SPECIAL · OPEN WEB</text>
+                <text id="svg-title-1" x="36" y="120" font-family="Oswald, sans-serif" font-weight="700" font-size="33" fill="#FFFFFF">ONTARIO 2% MILK</text>
+                <text id="svg-sub" x="36" y="148" font-family="PT Sans, sans-serif" font-size="15.5" fill="#F8ECEC">4L Bag · Fresh Local Niagara Dairy</text>
+                <text id="svg-price" x="36" y="234" font-family="Oswald, sans-serif" font-weight="700" font-size="76" fill="#FFCA49">$5.49</text>
+                <text id="svg-foot" x="36" y="274" font-family="PT Sans, sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">Valid at all 74 Avondale Food Stores · Ends Dec 31</text>
+                <rect x="36" y="294" width="218" height="28" rx="6" fill="#FFFFFF" />
+                <text x="145" y="313" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="13" fill="#0E5E31" letter-spacing="0.5">CONVENIENCE WITH LOW PRICES</text>
+              </g>
+            </svg>
+          </div>
+          <div class="svg-controls">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <strong style="font-family:var(--font-display);font-size:15px;letter-spacing:0.04em;text-transform:uppercase;color:var(--av-yellow)">Live Editable Layered SVG Demo</strong>
+              <div class="btn-row">
+                <button type="button" class="ctrl-btn active" data-svg-lang="en">English</button>
+                <button type="button" class="ctrl-btn" data-svg-lang="fr">Français</button>
+              </div>
+            </div>
+            <div class="svg-input-row">
+              <label for="svg-price-input" style="font-size:12.5px;color:#D8D2C8;font-weight:700">Live Price:</label>
+              <input id="svg-price-input" class="svg-input" type="text" value="$5.49" maxlength="10" />
+              <span style="font-size:12px;color:#D8D2C8;font-weight:700">Brand HEX:</span>
+              <button type="button" class="hex-chip active" data-svg-hex="#C4001D" style="background:#C4001D" title="Avondale Red #C4001D"></button>
+              <button type="button" class="hex-chip" data-svg-hex="#137A40" style="background:#137A40" title="Avondale Green #137A40"></button>
+              <button type="button" class="hex-chip" data-svg-hex="#1D1B18" style="background:#1D1B18" title="Cold Vault Charcoal #1D1B18"></button>
+            </div>
+            <p style="font-size:13px;color:#CFC8BE;line-height:1.45">
+              <strong>NB3 SVG Layering:</strong> Returns real grouped <code>&lt;g&gt;</code> layers + live <code>&lt;text&gt;</code> nodes. Change prices, swap brand HEX colors, or flip English ↔ Français instantly with <strong>zero extra AI calls</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: 8K-Class Macro Detail + Interactive 2.4x Magnifier Loupe -->
+        <div class="stage-shell">
+          <div class="loupe-wrap" id="macro-loupe-wrap">
+            <img src="assets/nb3-showcase/peach-macro-8k.jpg" alt="Avondale Dairy Bar Niagara Peach and Chocolate Peanut Butter waffle cone macro food photography" />
+            <div class="loupe-lens" id="macro-loupe-lens" aria-hidden="true"></div>
+            <span class="loupe-pill">Move cursor to inspect 2.4× macro detail (NB3 supports up to 8K · 10880×6120)</span>
+          </div>
+          <div class="stage-toolbar" style="flex-direction:column;align-items:flex-start;gap:6px">
+            <strong style="font-family:var(--font-display);font-size:17px;letter-spacing:0.03em;text-transform:uppercase;color:var(--av-yellow)">Native 2K + Up to 8K Print-Ready Upscaling</strong>
+            <p style="font-size:13.5px;color:#DDD6CC;line-height:1.45">
+              Avondale Dairy Bar (Est. 1955) Niagara Peach &amp; Chocolate Peanut Butter waffle cone. Hover over the cone lattice, frost crystals, and ripe peach chunks — Nano Banana 3 scales cleanly from web hero to 8K billboard &amp; window-poster print while embedding invisible <strong>SynthID</strong> &amp; <strong>C2PA</strong> provenance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <footer class="footer-cta">
+    <div class="wrap">
+      <h2>See Nano Banana 3 Live Inside the Redesign</h2>
+      <p>
+        Every capability above powers our 4-treatment interactive Avondale Food Stores 2027 pitch kit — including Treatment 4’s real-time Niagara Sun &amp; AGCO Hours Scrubber, 1:1 NB3 3D Split reveal, and hand-inked 1965 arrival.
+      </p>
+      <div class="footer-btns">
+        <a class="cta-primary" href="https://avondale-2027-showcase.vercel.app/?t=living" target="_blank" rel="noopener">Open Treatment 4 · Living 3D ↗</a>
+        <a class="cta-secondary" href="https://avondale-2027-showcase.vercel.app" target="_blank" rel="noopener">Compare All 4 Treatments ↗</a>
+      </div>
+      <div class="trust-strip">
+        Avondale since 1931. Stores since 1965. · Showcasing Google DeepMind Nano Banana 3 (Dec 8, 2026 release) · All AI-generated showcase visuals carry SynthID watermarking.
+      </div>
+    </div>
+  </footer>
+
+  <script src="webgl-stage.js"></script>
+  <script>
+    (() => {
+      // 1. Live WebGL2 3D Perception & Relighting Exhibit (Exhibit 01)
+      const glCanvas = document.getElementById('nb3-webgl-demo');
+      const splitHud = document.getElementById('demo-split-hud');
+      const PRESETS = {
+        morning: { azDeg: 146, elevDeg: 24, lightColor: [1.0, 0.92, 0.80], intensity: 1.24, ambient: 0.48, tint: [1.02, 0.97, 0.93], nightAmt: 0.12, goldenAmt: 0.35 },
+        midday:  { azDeg: 90,  elevDeg: 62, lightColor: [1.0, 0.99, 0.96], intensity: 1.18, ambient: 0.58, tint: [1.0, 1.0, 1.0],    nightAmt: 0.0,  goldenAmt: 0.0 },
+        golden:  { azDeg: 38,  elevDeg: 24, lightColor: [1.0, 0.80, 0.56], intensity: 1.40, ambient: 0.42, tint: [1.07, 0.94, 0.82], nightAmt: 0.0,  goldenAmt: 0.80 },
+        evening: { azDeg: 28,  elevDeg: 20, lightColor: [1.0, 0.78, 0.48], intensity: 1.05, ambient: 0.24, tint: [0.68, 0.72, 0.86], nightAmt: 0.95, goldenAmt: 0.0 },
+      };
+      const demoState = { light: 'golden', split: 0, pointerX: 0, pointerY: 0 };
+      let stage = null;
+
+      function syncWebGL() {
+        if (!stage) return;
+        const p = PRESETS[demoState.light] || PRESETS.golden;
+        stage.setState({
+          ...p,
+          pointerX: demoState.pointerX,
+          pointerY: demoState.pointerY,
+          splitNormals: demoState.split,
+          spotStrength: 0,
+        });
+        splitHud?.classList.toggle('is-visible', demoState.split > 0.05 && demoState.split < 0.95);
+      }
+
+      if (glCanvas && window.AvondaleRelightCanvas) {
+        stage = new window.AvondaleRelightCanvas(glCanvas, {
+          platePath: 'assets/s1',
+          focalX: 0.50,
+          relightStrength: 0.70,
+          parallaxAmt: 0.0085,
+        });
+        stage.loadPlate('assets/s1').then(() => {
+          syncWebGL();
+          document.body.id = 'screenshot-ready';
+        });
+
+        glCanvas.parentElement?.addEventListener('pointermove', (e) => {
+          const r = glCanvas.getBoundingClientRect();
+          demoState.pointerX = ((e.clientX - r.left) / r.width) * 2 - 1;
+          demoState.pointerY = ((e.clientY - r.top) / r.height) * 2 - 1;
+          syncWebGL();
+        }, { passive: true });
+      } else {
+        document.body.id = 'screenshot-ready';
+      }
+
+      document.querySelectorAll('[data-demo-light]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          demoState.light = btn.dataset.demoLight;
+          document.querySelectorAll('[data-demo-light]').forEach((b) => b.classList.toggle('active', b === btn));
+          syncWebGL();
+        });
+      });
+      document.querySelectorAll('[data-demo-split]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          demoState.split = parseFloat(btn.dataset.demoSplit);
+          document.querySelectorAll('[data-demo-split]').forEach((b) => b.classList.toggle('active', b === btn));
+          syncWebGL();
+        });
+      });
+
+      // 2. Interactive Before/After Wipe Sliders (Exhibits 02, 03, 05)
+      const compareBoxes = [...document.querySelectorAll('[data-compare]')];
+      function setComparePct(box, pct) {
+        const clamped = Math.max(2, Math.min(98, Number(pct)));
+        const after = box.querySelector('.compare-after');
+        const div = box.querySelector('.compare-divider');
+        const knob = box.querySelector('.compare-knob');
+        const rng = box.querySelector('.compare-range');
+        if (after) after.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+        if (div) div.style.left = `${clamped}%`;
+        if (knob) knob.style.left = `${clamped}%`;
+        if (rng && Number(rng.value) !== clamped) rng.value = String(clamped);
+      }
+      compareBoxes.forEach((box) => {
+        const rng = box.querySelector('.compare-range');
+        setComparePct(box, rng ? rng.value : 50);
+        rng?.addEventListener('input', () => setComparePct(box, rng.value));
+      });
+      document.querySelectorAll('[data-snap-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.snapTarget);
+          const val = Number(btn.dataset.snapVal);
+          if (compareBoxes[idx]) setComparePct(compareBoxes[idx], val);
+          btn.parentElement?.querySelectorAll('.ctrl-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // 3. Native RGBA Cutout Surface Tester & 3D Layer Exploder (Exhibit 04)
+      const alphaStage = document.getElementById('alpha-stage');
+      const layerStack = document.getElementById('layer-stack');
+      document.querySelectorAll('[data-alpha-bg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cls = btn.dataset.alphaBg;
+          alphaStage.className = `alpha-stage ${cls}`;
+          document.querySelectorAll('[data-alpha-bg]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      document.getElementById('btn-explode-layers')?.addEventListener('click', (e) => {
+        const on = layerStack.classList.toggle('exploded');
+        e.currentTarget.classList.toggle('active', on);
+        e.currentTarget.textContent = on ? 'Flatten Layers' : 'Explode 3D Layers';
+      });
+
+      // 4. Live Editable Layered SVG Studio (Exhibit 06 Left)
+      const SVG_I18N = {
+        en: {
+          kicker: 'DECEMBER SPECIAL · OPEN WEB',
+          title: 'ONTARIO 2% MILK',
+          sub: '4L Bag · Fresh Local Niagara Dairy',
+          foot: 'Valid at all 74 Avondale Food Stores · Ends Dec 31',
+          price: '$5.49',
+        },
+        fr: {
+          kicker: 'SPÉCIAL DÉCEMBRE · WEB OUVERT',
+          title: 'LAIT 2 % DE L’ONTARIO',
+          sub: 'Sac de 4 L · Laiterie fraîche de Niagara',
+          foot: 'Valide dans nos 74 magasins Avondale · Fin 31 déc.',
+          price: '5,49 $',
+        },
+      };
+      const priceInput = document.getElementById('svg-price-input');
+      priceInput?.addEventListener('input', () => {
+        const el = document.getElementById('svg-price');
+        if (el) el.textContent = priceInput.value || '$5.49';
+      });
+      document.querySelectorAll('[data-svg-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = SVG_I18N[btn.dataset.svgLang] || SVG_I18N.en;
+          document.getElementById('svg-kicker').textContent = d.kicker;
+          document.getElementById('svg-title-1').textContent = d.title;
+          document.getElementById('svg-sub').textContent = d.sub;
+          document.getElementById('svg-foot').textContent = d.foot;
+          document.getElementById('svg-price').textContent = d.price;
+          if (priceInput) priceInput.value = d.price;
+          document.querySelectorAll('[data-svg-lang]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      document.querySelectorAll('[data-svg-hex]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('svg-bg-rect')?.setAttribute('fill', btn.dataset.svgHex);
+          document.querySelectorAll('[data-svg-hex]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // 5. Interactive 2.4x 8K Macro Loupe (Exhibit 06 Right)
+      const loupeWrap = document.getElementById('macro-loupe-wrap');
+      const loupeLens = document.getElementById('macro-loupe-lens');
+      function updateLoupe(nx, ny) {
+        if (!loupeWrap || !loupeLens) return;
+        const r = loupeWrap.getBoundingClientRect();
+        const zoom = 2.4;
+        const px = Math.max(0.08, Math.min(0.92, nx));
+        const py = Math.max(0.08, Math.min(0.92, ny));
+        loupeLens.style.left = `${(px * 100).toFixed(1)}%`;
+        loupeLens.style.top = `${(py * 100).toFixed(1)}%`;
+        loupeLens.style.backgroundSize = `${Math.round(r.width * zoom)}px ${Math.round(r.height * zoom)}px`;
+        loupeLens.style.backgroundPosition = `${Math.round(-(px * r.width * zoom) + 74)}px ${Math.round(-(py * r.height * zoom) + 74)}px`;
+      }
+      if (loupeWrap) {
+        window.addEventListener('load', () => updateLoupe(0.50, 0.36));
+        window.addEventListener('resize', () => updateLoupe(0.50, 0.36));
+        loupeWrap.addEventListener('pointermove', (e) => {
+          const r = loupeWrap.getBoundingClientRect();
+          updateLoupe((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
